@@ -1,0 +1,119 @@
+* {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:focus,
+:active {
+  outline: none;
+}
+a:focus,
+a:active {
+  outline: none;
+}
+nav,
+footer,
+header,
+aside {
+  display: block;
+}
+html,
+body {
+  height: 100%;
+  width: 100%;
+  font-size: 100%;
+  line-height: 1;
+  font-size: 14px;
+  -ms-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+input,
+button,
+textarea {
+  font-family: inherit;
+}
+input::-ms-clear {
+  display: none;
+}
+button {
+  cursor: pointer;
+}
+button::-moz-focus-inner {
+  padding: 0;
+  border: 0;
+}
+a,
+a:visited {
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: none;
+}
+ul {
+  list-style: none;
+}
+img {
+  vertical-align: top;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 20px;
+}
+
+h1 {
+  font-size: 40px;
+  text-align: center;
+}
+
+.card {
+  width: 200px;
+  height: 300px;
+  position: relative;
+  cursor: pointer;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  transition: rotate 500ms linear;
+  margin: 20px auto;
+  display: block;
+}
+
+.card.show {
+  rotate: y 180deg;
+}
+
+.card-front,
+.card-back {
+  border: 5px solid #000000;
+  padding: 0.5em;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  backface-visibility: hidden;
+}
+
+.card-front {
+  background-color: pink;
+}
+
+.card-back {
+  background-color: aliceblue;
+  rotate: y 180deg;
+}
