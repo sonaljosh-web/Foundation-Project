@@ -1,26 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <title>Memory Game</title>
+  </head>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="assets/style.css">
-  <title></title>
-</head>
+  <body>
+    <main class="phone">
+      <header class="top-bar"></header>
 
-<body>
-  <main>
-    <div class="container">
-      <h1>Memory Game</h1>
-      <button class="card">
-        <div class="card-front">Front</div>
-        <div class="card-back">Back</div>
-      </button>
-    </div>
-  </main>
+      <section class="content-area">
+        <div class="container">
+          <div class="card-grid"></div>
+        </div>
+      </section>
 
+      <footer class="bottom-bar">
+        <div class="game-stats">
+          <div class="stat">
+            <span>Timer</span>
+            <strong id="timer">00:00</strong>
+          </div>
 
-  <script src="assets/script.js"></script>
-</body>
-
+          <div class="stat">
+            <span>Cards Revealed</span>
+            <strong id="counter">0</strong>
+          </div>
+        </div>
+      </footer>
+    </main>
+    <!---- <main>
+      <div class="container">
+        <h1>Memory Game</h1>
+        <button class="card">
+          <div class="card-front">Front</div>
+          <div class="card-back">Back</div>
+        </button>
+      </div>
+    </main>
+  --->
+    <script src="assets/script.js"></script>
+  </body>
 </html>
