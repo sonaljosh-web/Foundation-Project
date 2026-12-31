@@ -1,4 +1,4 @@
-const flipCardDelay = 3000;
+const flipCardDelay = 1000;
 
 // Select elements
 const cardGrid = document.querySelector(".card-grid");
