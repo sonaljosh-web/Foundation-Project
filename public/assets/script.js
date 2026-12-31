@@ -1,21 +1,4 @@
-const cardData = [
-  { id: 1, name: "Apple", picture: "🍎" },
-  { id: 2, name: "Banana", picture: "🍌" },
-  { id: 3, name: "Grapes", picture: "🍇" },
-  { id: 4, name: "Orange", picture: "🍊" },
-  { id: 5, name: "Strawberry", picture: "🍓" },
-  { id: 6, name: "Watermelon", picture: "🍉" },
-  { id: 7, name: "Pineapple", picture: "🍍" },
-  { id: 8, name: "Cherry", picture: "🍒" },
-];
-
 const flipCardDelay = 3000;
-
-// Duplicate cards
-let gameCards = [...cardData, ...cardData];
-
-// Shuffle cards
-gameCards.sort(() => Math.random() - 0.5);
 
 // Select elements
 const cardGrid = document.querySelector(".card-grid");
@@ -47,56 +30,87 @@ function startTimer() {
 }
 
 // Generate cards
-gameCards.forEach((card) => {
-  const button = document.createElement("button");
+function renderCards(gameCards) {
+  gameCards.forEach((card) => {
+    const button = document.createElement("button");
 
-  button.classList.add("card");
-  button.type = "button";
-  button.dataset.id = card.id;
+    button.classList.add("card");
+    button.type = "button";
+    button.dataset.id = card.id;
 
-  const front = document.createElement("div");
-  front.classList.add("card-front");
-  front.textContent = "?";
+    const front = document.createElement("div");
+    front.classList.add("card-front");
+    front.textContent = "?";
 
-  const back = document.createElement("div");
-  back.classList.add("card-back");
-  back.textContent = card.picture;
+    const back = document.createElement("div");
+    back.classList.add("card-back");
 
-  button.appendChild(front);
-  button.appendChild(back);
+    const image = document.createElement("img");
+    image.src = card.image;
+    image.alt = card.name;
+    back.appendChild(image);
 
-  // Card click event
-  button.addEventListener("click", function () {
-    if (button.classList.contains("show")) return;
+    button.appendChild(front);
+    button.appendChild(back);
 
-    if (flippedCards.length === 2) return;
+    // Card click event
+    button.addEventListener("click", function () {
+      if (button.classList.contains("show")) return;
 
-    startTimer();
+      if (flippedCards.length === 2) return;
 
-    button.classList.add("show");
+      startTimer();
 
-    flippedCards.push(button);
+      button.classList.add("show");
 
-    if (flippedCards.length === 2) {
-      const [firstCard, secondCard] = flippedCards;
+      flippedCards.push(button);
 
-      // Check whether cards match
-      if (firstCard.dataset.id === secondCard.dataset.id) {
-        // Matching cards stay revealed
-        flippedCards = [];
-        revealedCards++;
-        counterDisplay.textContent = revealedCards;
-      } else {
-        // Non-matching cards flip back after 3 seconds
-        setTimeout(() => {
-          firstCard.classList.remove("show");
-          secondCard.classList.remove("show");
+      if (flippedCards.length === 2) {
+        const [firstCard, secondCard] = flippedCards;
 
+        // Check whether cards match
+        if (firstCard.dataset.id === secondCard.dataset.id) {
+          // Matching cards stay revealed
           flippedCards = [];
-        }, flipCardDelay);
-      }
-    }
-  });
+          revealedCards++;
+          counterDisplay.textContent = revealedCards;
+        } else {
+          // Non-matching cards flip back after 3 seconds
+          setTimeout(() => {
+            firstCard.classList.remove("show");
+            secondCard.classList.remove("show");
 
-  cardGrid.appendChild(button);
-});
+            flippedCards = [];
+          }, flipCardDelay);
+        }
+      }
+    });
+
+    cardGrid.appendChild(button);
+  });
+}
+
+// Fetch cards from the backend, build the grid and render it
+async function loadCards() {
+  try {
+    const response = await fetch("/cards");
+
+    if (!response.ok) {
+      throw new Error(`Server responded with status ${response.status}`);
+    }
+
+    const cards = await response.json();
+
+    // Duplicate cards
+    let gameCards = [...cards, ...cards];
+
+    // Shuffle cards
+    gameCards.sort(() => Math.random() - 0.5);
+
+    renderCards(gameCards);
+  } catch (error) {
+    console.error("Failed to load cards:", error);
+  }
+}
+
+loadCards();
